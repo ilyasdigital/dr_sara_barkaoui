@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Sara Barkaoui - Chirurgien Dentiste</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'blue': {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        },
+                        'sky': {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                        }
+                    },
+                    fontFamily: {
+                        'sans': ['Montserrat', 'sans-serif'],
+                        'serif': ['Playfair Display', 'serif'],
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        'float': {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-gradient {
+            background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 50%, #3b82f6 100%);
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+        }
+        .gallery-item {
+            transition: all 0.3s ease;
+        }
+        .gallery-item:hover {
+            transform: scale(1.03);
+        }
+        .result-card {
+            transition: all 0.3s ease;
+        }
+        .result-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        /* WhatsApp Widget Styles */
+        .whatsapp-toggle {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.4);
+        }
+        .whatsapp-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 20px 40px -10px rgba(16, 185, 129, 0.6);
+        }
+        
+        .whatsapp-widget {
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-700">
+    <!-- Simple WhatsApp Toggle Widget -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <!-- Chat Widget (Hidden by default) -->
+        <div id="whatsapp-widget" class="whatsapp-widget bg-white rounded-2xl w-80 overflow-hidden absolute bottom-20 right-0 transform scale-0 opacity-0 origin-bottom-right">
+            <!-- Header -->
+            <div class="bg-gradient-to-r from-green-500 to-green-600 p-4 text-white">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <div class="relative">
+                            <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center">
+                                <i class="fab fa-whatsapp text-green-500 text-lg"></i>
+                            </div>
+                            <div class="absolute -bottom-1 -right-1 w-3 h-3 bg-green-400 rounded-full border-2 border-white"></div>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-sm">Dr. Sara Barkaoui</h3>
+                            <p class="text-green-100 text-xs">En ligne • Répond rapidement</p>
+                        </div>
+                    </div>
+                    <button id="close-widget" class="text-green-100 hover:text-white transition duration-200">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Chat Content -->
+            <div class="p-4 bg-gray-50">
+                <!-- Assistant Message -->
+                <div class="bg-white rounded-2xl rounded-tl-none p-4 shadow-sm mb-4">
+                    <p class="text-sm text-gray-700">Bonjour ! 👋 Je suis l'assistante de Dr Sara, Comment puis-je vous aider aujourd'hui ?</p>
+                </div>
+                
+                <!-- Quick Options -->
+                <div class="space-y-2">
+                    <!-- Option 1 -->
+                    <button onclick="sendWhatsAppMessage('Je souhaite prendre rendez-vous')" 
+                            class="w-full bg-white hover:bg-gray-50 border border-gray-200 text-gray-700 text-left p-3 rounded-lg text-sm font-medium transition duration-200 flex items-center justify-between">
+                        <span>📅 Prendre rendez-vous</span>
+                        <i class="fas fa-chevron-right text-gray-400 text-xs"></i>
+                    </button>
+                    
+                    <!-- Option 2 -->
+                    <button onclick="sendWhatsAppMessage('Je veux connaître les tarifs')" 
+                            class="w-full bg-white hover:bg-gray-50 border border-gray-200 text-gray-700 text-left p-3 rounded-lg text-sm font-medium transition duration-200 flex items-center justify-between">
+                        <span>💰 Demander les tarifs</span>
+                        <i class="fas fa-chevron-right text-gray-400 text-xs"></i>
+                    </button>
+                    
+                    <!-- Option 3 -->
+                    <button onclick="sendWhatsAppMessage('J\'ai une urgence dentaire')" 
+                            class="w-full bg-white hover:bg-gray-50 border border-gray-200 text-gray-700 text-left p-3 rounded-lg text-sm font-medium transition duration-200 flex items-center justify-between">
+                        <span>🚨 Urgence dentaire</span>
+                        <i class="fas fa-chevron-right text-gray-400 text-xs"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Direct WhatsApp Button -->
+            <div class="p-3 bg-white border-t border-gray-100">
+                <a href="https://wa.me/212726112001" 
+                   target="_blank" 
+                   class="w-full bg-green-500 hover:bg-green-600 text-white text-center py-3 rounded-xl font-medium transition duration-300 flex items-center justify-center space-x-2 text-sm">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>Ouvrir WhatsApp</span>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Toggle Button -->
+        <button id="whatsapp-toggle" class="whatsapp-toggle w-16 h-16 bg-green-500 rounded-full flex items-center justify-center shadow-2xl hover:bg-green-600 animate-float">
+            <i class="fab fa-whatsapp text-white text-2xl"></i>
+        </button>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-40">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center">
+                    <i class="fas fa-tooth text-white"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-blue-700">Dr. Sara Barkaoui</h1>
+                    <p class="text-xs text-gray-500">Chirurgien-Dentiste</p>
+                </div>
+            </div>
+            
+            <nav class="hidden md:flex space-x-8">
+                <a href="#accueil" class="text-blue-700 font-medium hover:text-blue-500">Accueil</a>
+                <a href="#services" class="text-gray-600 font-medium hover:text-blue-500">Services</a>
+                <a href="#gallery" class="text-gray-600 font-medium hover:text-blue-500">Galerie</a>
+                <a href="#results" class="text-gray-600 font-medium hover:text-blue-500">Résultats</a>
+                
+                <a href="#apropos" class="text-gray-600 font-medium hover:text-blue-500">À Propos</a>
+                <a href="#contact" class="text-gray-600 font-medium hover:text-blue-500">Contact</a>
+            </nav>
+            
+            <div class="flex items-center space-x-4">
+                <a href="https://www.instagram.com/dr_sara_barkaoui/?hl=en" target="_blank" class="text-blue-700 hover:text-blue-500">
+                    <i class="fab fa-instagram text-xl"></i>
+                </a>
+                <a href="#contact" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition duration-300">
+                    Prendre RDV
+                </a>
+            </div>
+        </div>
+    </header>
+
+<!-- Hero Section -->
+<section id="accueil" class="relative py-16 md:py-24 text-white overflow-hidden">
+    <!-- Background Image with Overlay -->
+    <div class="absolute inset-0 z-0">
+        <img src="https://images.unsplash.com/photo-1626736985932-c0df2ae07a2e?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjN8fGRlbnRpc3RyeXxlbnwwfDB8MHx8fDA%3D" 
+             alt="Cabinet dentaire moderne" 
+             class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-blue-900 bg-opacity-70"></div>
+    </div>
+    
+    <div class="container mx-auto px-4 flex flex-col md:flex-row items-center relative z-10">
+        <div class="md:w-1/2 mb-10 md:mb-0">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4 font-serif">Votre santé dentaire, notre priorité</h1>
+            <p class="text-xl mb-8 opacity-90">Le Dr. Sara Barkaoui vous accueille à BS DENTAL Casablanca pour des soins dentaires de qualité avec une approche personnalisée et bienveillante.</p>
+            <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                <a href="#contact" class="bg-white text-blue-700 px-6 py-3 rounded-lg font-medium text-center hover:bg-gray-100 transition duration-300 shadow-lg">
+                    Prendre rendez-vous
+                </a>
+                <a href="#results" class="border-2 border-white text-white px-6 py-3 rounded-lg font-medium text-center hover:bg-white hover:bg-opacity-10 transition duration-300 shadow-lg">
+                    Voir les résultats
+                </a>
+            </div>
+        </div>
+        <div class="md:w-1/2 flex justify-center">
+            <div class="relative">
+                <!-- Larger Profile Picture -->
+                <div class="w-80 h-80 md:w-96 md:h-96 bg-white rounded-full overflow-hidden shadow-2xl border-4 border-white transform hover:scale-105 transition duration-300">
+                    <!-- Dr. Sara's Profile Picture -->
+                    <img src="./dr.png" alt="Dr. Sara Barkaoui" class="w-full h-full object-cover">
+                </div>
+                
+                
+
+                <!-- Additional Floating Element -->
+                <div class="absolute -top-4 -left-4 bg-white text-blue-700 rounded-xl shadow-lg p-3 transform -rotate-6">
+                    <div class="flex items-center space-x-2">
+                        <i class="fas fa-star text-amber-400"></i>
+                        <span class="font-bold text-sm">98%</span>
+                        <span class="text-xs">Satisfaction</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Services Section -->
+<section id="services" class="py-16 bg-blue-50">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+            <div class="inline-flex items-center space-x-2 bg-blue-100 text-blue-700 px-4 py-2 rounded-full mb-4">
+                <i class="fas fa-tooth text-blue-600"></i>
+                <span class="text-sm font-medium">Nos Services</span>
+            </div>
+            <h2 class="text-3xl font-bold text-blue-800 mb-4 font-serif">Soins Dentaires Complets</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto">Des soins personnalisés et des technologies de pointe pour votre santé bucco-dentaire</p>
+        </div>
+        
+        <!-- Services Grid - 4 per row -->
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+            <!-- Service 1 - Consultation -->
+            <div class="bg-white rounded-2xl shadow-lg p-6 service-card group hover:shadow-xl transition-all duration-300">
+                <div class="text-center mb-4">
+                    <div class="w-16 h-16 bg-blue-100 rounded-xl flex items-center justify-center group-hover:bg-blue-500 transition duration-300 mx-auto mb-4">
+                        <i class="fas fa-stethoscope text-blue-600 group-hover:text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-blue-800 mb-2">1. Consultation & Bilan Dentaire</h3>
+                </div>
+                <p class="text-gray-600 text-sm leading-relaxed text-center">Examens réguliers et nettoyage pour préserver la santé bucco-dentaire et prévenir les problèmes futurs.</p>
+            </div>
+
+            <!-- Service 2 - Blanchiment -->
+            <div class="bg-white rounded-2xl shadow-lg p-6 service-card group hover:shadow-xl transition-all duration-300">
+                <div class="text-center mb-4">
+                    <div class="w-16 h-16 bg-sky-100 rounded-xl flex items-center justify-center group-hover:bg-sky-500 transition duration-300 mx-auto mb-4">
+                        <i class="fas fa-star text-sky-600 group-hover:text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-blue-800 mb-2">2. Blanchiment Dentaire</h3>
+                </div>
+                <p class="text-gray-600 text-sm leading-relaxed text-center">Traitements professionnels pour un sourire plus blanc et éclatant, tout en respectant l'émail.</p>
+            </div>
+
+            <!-- Service 3 - Implants -->
+            <div class="bg-white rounded-2xl shadow-lg p-6 service-card group hover:shadow-xl transition-all duration-300">
+                <div class="text-center mb-4">
+                    <div class="w-16 h-16 bg-indigo-100 rounded-xl flex items-center justify-center group-hover:bg-indigo-500 transition duration-300 mx-auto mb-4">
+                        <i class="fas fa-tooth text-indigo-600 group-hover:text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-blue-800 mb-2">3. Implants Dentaires</h3>
+                </div>
+                <p class="text-gray-600 text-sm leading-relaxed text-center">Remplacement durable et esthétique des dents manquantes, pour retrouver confort et confiance.</p>
+            </div>
+
+            <!-- Service 4 - Facettes -->
+            <div class="bg-white rounded-2xl shadow-lg p-6 service-card group hover:shadow-xl transition-all duration-300">
+                <div class="text-center mb-4">
+                    <div class="w-16 h-16 bg-purple-100 rounded-xl flex items-center justify-center group-hover:bg-purple-500 transition duration-300 mx-auto mb-4">
+                        <i class="fas fa-gem text-purple-600 group-hover:text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-blue-800 mb-2">4. Facettes & Design du Sourire</h3>
+                </div>
+                <p class="text-gray-600 text-sm leading-relaxed text-center">Facettes en céramique pour corriger la forme, la couleur et harmoniser le sourire.</p>
+            </div>
+
+            <!-- Service 5 - Couronnes -->
+            <div class="bg-white rounded-2xl shadow-lg p-6 service-card group hover:shadow-xl transition-all duration-300">
+                <div class="text-center mb-4">
+                    <div class="w-16 h-16 bg-cyan-100 rounded-xl flex items-center justify-center group-hover:bg-cyan-500 transition duration-300 mx-auto mb-4">
+                        <i class="fas fa-crown text-cyan-600 group-hover:text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-blue-800 mb-2">5. Couronnes & Bridges</h3>
+                </div>
+                <p class="text-gray-600 text-sm leading-relaxed text-center">Restauration des dents abîmées ou absentes avec des solutions solides et naturelles.</p>
+            </div>
+
+            <!-- Service 6 - Traitement de Canal -->
+            <div class="bg-white rounded-2xl shadow-lg p-6 service-card group hover:shadow-xl transition-all duration-300">
+                <div class="text-center mb-4">
+                    <div class="w-16 h-16 bg-red-100 rounded-xl flex items-center justify-center group-hover:bg-red-500 transition duration-300 mx-auto mb-4">
+                        <i class="fas fa-syringe text-red-600 group-hover:text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-blue-800 mb-2">6. Traitement de Canal (Endodontie)</h3>
+                </div>
+                <p class="text-gray-600 text-sm leading-relaxed text-center">Soins indolores pour sauver une dent infectée et éviter l'extraction.</p>
+            </div>
+
+            <!-- Service 7 - Orthodontie -->
+            <div class="bg-white rounded-2xl shadow-lg p-6 service-card group hover:shadow-xl transition-all duration-300">
+                <div class="text-center mb-4">
+                    <div class="w-16 h-16 bg-violet-100 rounded-xl flex items-center justify-center group-hover:bg-violet-500 transition duration-300 mx-auto mb-4">
+                        <i class="fas fa-teeth text-violet-600 group-hover:text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-blue-800 mb-2">7. Orthodontie (Bagues & Aligneurs)</h3>
+                </div>
+                <p class="text-gray-600 text-sm leading-relaxed text-center">Correction des malpositions dentaires pour un sourire harmonieux et fonctionnel.</p>
+            </div>
+
+            <!-- Service 8 - Dentisterie Pédiatrique -->
+            <div class="bg-white rounded-2xl shadow-lg p-6 service-card group hover:shadow-xl transition-all duration-300">
+                <div class="text-center mb-4">
+                    <div class="w-16 h-16 bg-pink-100 rounded-xl flex items-center justify-center group-hover:bg-pink-500 transition duration-300 mx-auto mb-4">
+                        <i class="fas fa-child text-pink-600 group-hover:text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-blue-800 mb-2">8. Dentisterie Pédiatrique</h3>
+                </div>
+                <p class="text-gray-600 text-sm leading-relaxed text-center">Soins doux et préventifs adaptés aux enfants, pour des dents saines dès le plus jeune âge.</p>
+            </div>
+        </div>
+
+        <!-- Call to Action -->
+        <div class="text-center mt-12">
+            <div class="bg-gradient-to-r from-blue-600 to-blue-700 rounded-2xl p-8 text-white">
+                <h3 class="text-2xl font-bold mb-4 font-serif">Prêt à prendre soin de votre sourire ?</h3>
+                <p class="text-blue-100 mb-6">Choisissez l'expertise du Dr. Sara Barkaoui pour des soins dentaires de qualité</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#contact" class="bg-white text-blue-600 hover:bg-gray-100 px-8 py-4 rounded-xl font-bold transition duration-300">
+                        <i class="fas fa-calendar-check mr-2"></i>
+                        Prendre Rendez-vous
+                    </a>
+                    <a href="tel:0522484969" class="border-2 border-white text-white hover:bg-white hover:text-blue-600 px-8 py-4 rounded-xl font-bold transition duration-300">
+                        <i class="fas fa-phone mr-2"></i>
+                        Nous Appeler
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Client Results Section -->
+<section id="results" class="py-20 bg-gradient-to-br from-blue-50 to-white">
+    <div class="container mx-auto px-4">
+        <!-- Header -->
+        <div class="text-center mb-16">
+            <div class="inline-flex items-center space-x-2 bg-blue-100 text-blue-700 px-4 py-2 rounded-full mb-4">
+                <i class="fas fa-star text-amber-400"></i>
+                <span class="text-sm font-medium">Résultats Garantis</span>
+            </div>
+            <h2 class="text-4xl font-bold text-blue-900 mb-4 font-serif">Transformations de Sourires</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto text-lg">Découvrez les résultats exceptionnels obtenus par nos patients sous les soins du Dr. Sara Barkaoui</p>
+        </div>
+
+        <!-- Simple Results Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+            <!-- Result 1 -->
+            <div class="group">
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden transition-all duration-500 hover:shadow-2xl hover:-translate-y-2">
+                    <div class="relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1670250492416-570b5b7343b1?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fGRlbnRpc3R8ZW58MHx8MHx8fDA%3D" 
+                             alt="Résultat blanchiment" 
+                             class="w-full h-64 object-cover transition duration-700 group-hover:scale-110">
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-medium">Blanchiment</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-blue-900 mb-3">Sourire Éclatant</h3>
+                        <p class="text-gray-600 mb-4">Résultat après 2 séances de blanchiment professionnel. Sourire naturel et radieux.</p>
+                        <div class="flex items-center justify-between text-sm text-gray-500">
+                            <span>⏱️ 2 séances</span>
+                            <span>💫 Résultat immédiat</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Result 2 -->
+            <div class="group">
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden transition-all duration-500 hover:shadow-2xl hover:-translate-y-2">
+                    <div class="relative overflow-hidden">
+                        <img src="https://plus.unsplash.com/premium_photo-1677174625986-cf521afd7c8c?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8b3J0aG9kb250aXN0fGVufDB8fDB8fHww" 
+                             alt="Résultat orthodontie" 
+                             class="w-full h-64 object-cover transition duration-700 group-hover:scale-110">
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-indigo-500 text-white px-3 py-1 rounded-full text-sm font-medium">Orthodontie</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-blue-900 mb-3">Alignement Parfait</h3>
+                        <p class="text-gray-600 mb-4">Alignement obtenu après 18 mois de traitement orthodontique discret et efficace.</p>
+                        <div class="flex items-center justify-between text-sm text-gray-500">
+                            <span>⏱️ 18 mois</span>
+                            <span>😊 Discrétion totale</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Result 3 -->
+            <div class="group">
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden transition-all duration-500 hover:shadow-2xl hover:-translate-y-2">
+                    <div class="relative overflow-hidden">
+                        <img src="https://plus.unsplash.com/premium_photo-1673728789221-66eb5b1237f7?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjF8fGRlbnRpc3RyeXxlbnwwfDB8MHx8fDA%3D" 
+                             alt="Résultat blanchiment" 
+                             class="w-full h-64 object-cover transition duration-700 group-hover:scale-110">
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-medium">Blanchiment</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-blue-900 mb-3">Éclat Naturel</h3>
+                        <p class="text-gray-600 mb-4">Blanchiment personnalisé pour un résultat naturel qui préserve l'émail dentaire.</p>
+                        <div class="flex items-center justify-between text-sm text-gray-500">
+                            <span>⏱️ 3 séances</span>
+                            <span>🌿 100% Naturel</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Result 4 -->
+            <div class="group">
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden transition-all duration-500 hover:shadow-2xl hover:-translate-y-2">
+                    <div class="relative overflow-hidden">
+                        <img src="https://plus.unsplash.com/premium_photo-1681997203595-e45e06abe034?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8T3J0aG9kb250aWV8ZW58MHwwfDB8fHww" 
+                             alt="Résultat orthodontie" 
+                             class="w-full h-64 object-cover transition duration-700 group-hover:scale-110">
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-indigo-500 text-white px-3 py-1 rounded-full text-sm font-medium">Orthodontie</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-blue-900 mb-3">Correction Rapide</h3>
+                        <p class="text-gray-600 mb-4">Traitement accéléré pour une correction efficace en un temps record.</p>
+                        <div class="flex items-center justify-between text-sm text-gray-500">
+                            <span>⏱️ 12 mois</span>
+                            <span>⚡ Résultat rapide</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Result 5 -->
+            <div class="group">
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden transition-all duration-500 hover:shadow-2xl hover:-translate-y-2">
+                    <div class="relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1660732205525-eb180e4d29f8?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mzh8fEltcGxhbnRzfGVufDB8fDB8fHww" 
+                             alt="Résultat implants" 
+                             class="w-full h-64 object-cover transition duration-700 group-hover:scale-110">
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-cyan-500 text-white px-3 py-1 rounded-full text-sm font-medium">Implants</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-blue-900 mb-3">Sourire Complet</h3>
+                        <p class="text-gray-600 mb-4">Restauration complète avec implants dentaires pour retrouver un sourire fonctionnel.</p>
+                        <div class="flex items-center justify-between text-sm text-gray-500">
+                            <span>⏱️ 1 journée</span>
+                            <span>🦷 Solution permanente</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Result 6 -->
+            <div class="group">
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden transition-all duration-500 hover:shadow-2xl hover:-translate-y-2">
+                    <div class="relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1660737217649-e3bd4ef2888a?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjB8fEltcGxhbnRzfGVufDB8MHwwfHx8MA%3D%3D" 
+                             alt="Résultat implants" 
+                             class="w-full h-64 object-cover transition duration-700 group-hover:scale-110">
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-cyan-500 text-white px-3 py-1 rounded-full text-sm font-medium">Implants</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-blue-900 mb-3">Rénovation Complète</h3>
+                        <p class="text-gray-600 mb-4">Transformation complète avec implants et prothèses pour un résultat naturel.</p>
+                        <div class="flex items-center justify-between text-sm text-gray-500">
+                            <span>⏱️ 2 semaines</span>
+                            <span>🌟 Résultat garanti</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics -->
+        <div class="bg-white rounded-2xl shadow-lg p-8 mb-16">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div>
+                    <div class="text-3xl font-bold text-blue-600 mb-2">350+</div>
+                    <div class="text-gray-600">Sourires Transformés</div>
+                </div>
+                <div>
+                    <div class="text-3xl font-bold text-blue-600 mb-2">98%</div>
+                    <div class="text-gray-600">Patients Satisfaits</div>
+                </div>
+                <div>
+                    <div class="text-3xl font-bold text-blue-600 mb-2">10+</div>
+                    <div class="text-gray-600">Ans d'Expérience</div>
+                </div>
+                <div>
+                    <div class="text-3xl font-bold text-blue-600 mb-2">100%</div>
+                    <div class="text-gray-600">Résultats Garantis</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Call to Action -->
+        <div class="text-center">
+            <div class="bg-gradient-to-r from-blue-600 to-blue-700 rounded-2xl p-8 text-white">
+                <h3 class="text-2xl font-bold mb-4 font-serif">Prêt pour votre transformation ?</h3>
+                <p class="text-blue-100 mb-6 max-w-2xl mx-auto">Rejoignez nos nombreux patients satisfaits et redécouvrez le plaisir de sourire</p>
+                <a href="#contact" class="inline-flex items-center bg-white text-blue-600 hover:bg-gray-100 px-8 py-4 rounded-xl font-bold transition duration-300">
+                    <i class="fas fa-calendar-check mr-2"></i>
+                    Prendre Rendez-vous
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-16 bg-blue-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-blue-800 mb-4 font-serif">Galerie du Cabinet</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Découvrez BS DENTAL Casablanca, notre cabinet moderne et nos équipements de pointe pour des soins dentaires dans les meilleures conditions.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="rounded-xl overflow-hidden shadow-lg gallery-item">
+                    <img src="./11.png" 
+                         alt="Salle de soins dentaire moderne" class="w-full h-64 object-cover">
+                    <div class="p-4 bg-white">
+                        <h3 class="font-bold text-blue-800">Salle de soins</h3>
+                        <p class="text-gray-600 text-sm">Notre salle de soins équipée de technologies modernes</p>
+                    </div>
+                </div>
+                
+                <div class="rounded-xl overflow-hidden shadow-lg gallery-item">
+                    <img src="./12.png" 
+                         alt="Équipement radiologique dentaire" class="w-full h-64 object-cover">
+                    <div class="p-4 bg-white">
+                        <h3 class="font-bold text-blue-800">Équipement radiologique</h3>
+                        <p class="text-gray-600 text-sm">Appareils de radiologie dentaire de dernière génération</p>
+                    </div>
+                </div>
+                
+                <div class="rounded-xl overflow-hidden shadow-lg gallery-item">
+                    <img src="./13.png" 
+                         alt="Salle d'attente confortable" class="w-full h-64 object-cover">
+                    <div class="p-4 bg-white">
+                        <h3 class="font-bold text-blue-800">Salle d'attente</h3>
+                        <p class="text-gray-600 text-sm">Espace d'attente confortable et accueillant</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-10">
+                <a href="https://www.instagram.com/dr_sara_barkaoui/?hl=en" target="_blank" class="inline-flex items-center bg-gradient-to-r from-blue-500 to-indigo-500 text-white px-6 py-3 rounded-lg font-medium hover:opacity-90 transition duration-300">
+                    <i class="fab fa-instagram mr-2"></i>
+                    Voir plus sur Instagram
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- Reviews Section -->
+     <!-- Reviews Section -->
+<section id="reviews" class="py-16 bg-white">
+    <div class="container mx-auto px-4">
+        <!-- Header -->
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-blue-800 mb-4 font-serif">Avis Clients</h2>
+            <div class="flex items-center justify-center space-x-4">
+                <div class="flex text-amber-400 text-xl">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <span class="text-2xl font-bold text-blue-700">4.9/5</span>
+                <span class="text-gray-600">(14 avis)</span>
+            </div>
+        </div>
+
+        <!-- Simple Reviews Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+            <!-- Review 1 -->
+            <div class="bg-blue-50 rounded-xl p-6">
+                <div class="flex items-center mb-3">
+                    <div class="flex text-amber-400 mr-2">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <span class="text-sm text-gray-500">4 months ago</span>
+                </div>
+                <p class="text-gray-700 mb-3">"Dr berkaoui est juste excellente, pour enfants et adultes même pour les interventions lourdes"</p>
+                <p class="font-medium text-blue-800">- Imane Abdallaoui</p>
+            </div>
+
+            <!-- Review 2 -->
+            <div class="bg-blue-50 rounded-xl p-6">
+                <div class="flex items-center mb-3">
+                    <div class="flex text-amber-400 mr-2">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <span class="text-sm text-gray-500">a year ago</span>
+                </div>
+                <p class="text-gray-700 mb-3">"Je recommande vivement le Dr. Sara Barkaoui pour ses soins dentaires exceptionnels."</p>
+                <p class="font-medium text-blue-800">- Ayman Aroubite</p>
+            </div>
+
+            <!-- Review 3 -->
+            <div class="bg-blue-50 rounded-xl p-6">
+                <div class="flex items-center mb-3">
+                    <div class="flex text-amber-400 mr-2">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <span class="text-sm text-gray-500">5 months ago</span>
+                </div>
+                <p class="text-gray-700 mb-3">"Medecin trop trop professionnel et sympa. Je recommande 10/10"</p>
+                <p class="font-medium text-blue-800">- Omar Benkhai</p>
+            </div>
+        </div>
+
+        <!-- Simple CTA -->
+        <div class="text-center">
+            <a href="#contact" class="inline-flex items-center bg-blue-600 text-white hover:bg-blue-700 px-6 py-3 rounded-lg font-medium transition duration-300">
+                <i class="fas fa-calendar-check mr-2"></i>
+                Prendre Rendez-vous
+            </a>
+        </div>
+    </div>
+</section>
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-blue-900 text-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4 font-serif">Prendre Rendez-vous</h2>
+                <p class="max-w-2xl mx-auto opacity-80">N'hésitez pas à nous contacter pour toute question ou pour prendre rendez-vous. Notre équipe est à votre écoute.</p>
+            </div>
+            
+            <div class="flex flex-col lg:flex-row gap-10">
+                <div class="lg:w-1/2">
+                    <div class="bg-white text-gray-800 rounded-xl shadow-lg p-6 mb-6">
+                        <h3 class="text-xl font-bold text-blue-800 mb-4">Coordonnées</h3>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <i class="fas fa-phone-alt text-blue-600 mt-1 mr-3"></i>
+                                <div>
+                                    <p class="font-medium">Téléphone</p>
+                                    <a href="tel:0522484969" class="text-gray-600 hover:text-blue-600">0522484969</a>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <i class="fab fa-whatsapp text-blue-600 mt-1 mr-3"></i>
+                                <div>
+                                    <p class="font-medium">WhatsApp</p>
+                                    <a href="https://wa.me/212726112001" class="text-gray-600 hover:text-blue-600" target="_blank">0726-112001</a>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <i class="fas fa-map-marker-alt text-blue-600 mt-1 mr-3"></i>
+                                <div>
+                                    <p class="font-medium">Adresse du cabinet</p>
+                                    <p class="text-gray-600">1er Etage App 3, ex Chateaubriand, 28 Rue Hafid Ibrahim, Casablanca 20060</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <i class="fas fa-clock text-blue-600 mt-1 mr-3"></i>
+                                <div>
+                                    <p class="font-medium">Horaires d'ouverture</p>
+                                    <p class="text-gray-600">Lun - Ven: 9h00 - 18h00<br>Samedi: 9h00 - 13h00</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lg:w-1/2">
+    <div class="bg-white text-gray-800 rounded-2xl shadow-xl overflow-hidden border border-gray-100">
+        <!-- Map Header -->
+        <div class="bg-gradient-to-r from-blue-600 to-blue-700 p-4 text-white">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                    <i class="fas fa-map-marker-alt text-white"></i>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold">Notre Localisation</h3>
+                    <p class="text-blue-100 text-sm">BS DENTAL - Cabinet du Dr. Sara Barkaoui</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Map Container -->
+        <div class="h-80 bg-gray-100 relative">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4089.6511866449523!2d-7.628354999999999!3d33.588357!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8d23bf5b2c76911d%3A0x59b1368a2eea3162!2sDr.%20Sara%20BARKAOUI!5e1!3m2!1sen!2sma!4v1759674631474!5m2!1sen!2sma" 
+                width="100%" 
+                height="100%" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade"
+                class="absolute inset-0">
+            </iframe>
+        </div>
+    </div>
+</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-blue-950 text-white py-10">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
+                            <i class="fas fa-tooth text-white"></i>
+                        </div>
+                        <h2 class="text-xl font-bold">Dr. Sara Barkaoui</h2>
+                    </div>
+                    <p class="text-blue-200 text-sm">BS DENTAL Casablanca - Chirurgien-Dentiste</p>
+                </div>
+                
+                <div class="flex space-x-6">
+                    <a href="https://www.instagram.com/dr_sara_barkaoui/?hl=en" target="_blank" class="text-blue-200 hover:text-white transition duration-300">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a href="tel:0522484969" class="text-blue-200 hover:text-white transition duration-300">
+                        <i class="fas fa-phone text-xl"></i>
+                    </a>
+                    <a href="https://wa.me/212726112001" target="_blank" class="text-blue-200 hover:text-white transition duration-300">
+                        <i class="fab fa-whatsapp text-xl"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="border-t border-blue-800 mt-8 pt-8 text-center text-blue-300 text-sm">
+                <p>&copy; 2025 Dr. Sara Barkaoui - BS DENTAL Casablanca - Tous droits réservés</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // WhatsApp Widget Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const toggleButton = document.getElementById('whatsapp-toggle');
+            const closeButton = document.getElementById('close-widget');
+            const chatWidget = document.getElementById('whatsapp-widget');
+            
+            let isWidgetOpen = false;
+
+            // Toggle widget
+            toggleButton.addEventListener('click', function(e) {
+                e.stopPropagation();
+                if (!isWidgetOpen) {
+                    openWidget();
+                } else {
+                    closeWidget();
+                }
+            });
+
+            // Close widget
+            closeButton.addEventListener('click', function(e) {
+                e.stopPropagation();
+                closeWidget();
+            });
+
+            // Close when clicking outside
+            document.addEventListener('click', function(event) {
+                if (isWidgetOpen && 
+                    !chatWidget.contains(event.target) && 
+                    !toggleButton.contains(event.target)) {
+                    closeWidget();
+                }
+            });
+
+            function openWidget() {
+                chatWidget.style.display = 'block';
+                setTimeout(() => {
+                    chatWidget.style.transform = 'scale(1)';
+                    chatWidget.style.opacity = '1';
+                }, 10);
+                isWidgetOpen = true;
+            }
+
+            function closeWidget() {
+                chatWidget.style.transform = 'scale(0)';
+                chatWidget.style.opacity = '0';
+                setTimeout(() => {
+                    chatWidget.style.display = 'none';
+                }, 300);
+                isWidgetOpen = false;
+            }
+        });
+
+        // Function to send WhatsApp message
+        function sendWhatsAppMessage(message) {
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/212726112001?text=${encodedMessage}`;
+            window.open(whatsappUrl, '_blank');
+            closeWidget();
+        }
+
+        // Close widget function for external use
+        function closeWidget() {
+            const chatWidget = document.getElementById('whatsapp-widget');
+            chatWidget.style.transform = 'scale(0)';
+            chatWidget.style.opacity = '0';
+            setTimeout(() => {
+                chatWidget.style.display = 'none';
+            }, 300);
+            isWidgetOpen = false;
+        }
+    </script>
+</body>
+</html>
